@@ -85,6 +85,12 @@ test('F06-T4/C3/X09: resposta tardia do gateway (0003 aprovado) não altera T5',
   assert.equal(await statusOf(T6), 'refunded');
 });
 
+test('F06-C3: "Meus ingressos" do participante mostra cancelado e estornado', async () => {
+  const page = (await p.get('/my-tickets')).text;
+  assert.match(page, new RegExp(`<tr data-ticket-id="${T5}">[\\s\\S]*?<td data-status="cancelled">cancelado</td>`));
+  assert.match(page, new RegExp(`<tr data-ticket-id="${T6}">[\\s\\S]*?<td data-status="refunded">estornado</td>`));
+});
+
 test('F06-T5/C2/X08: evento cancelado sai da vitrine', async () => {
   const home = (await new Client(srv.base).get('/')).text;
   assert.doesNotMatch(home, new RegExp(`data-event-id="${E3}"`));
