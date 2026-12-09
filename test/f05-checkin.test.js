@@ -138,3 +138,47 @@ test('F05-C1: ordem de R10 — cancelado > não confirmado > já utilizado', asy
   assert.deepEqual(await checkIn(id, code), { result: 'not_confirmed', message: 'Ingresso não confirmado' });
   assert.deepEqual(await checkIn(id, 'NAOEXISTE'), { result: 'invalid', message: 'Ingresso inválido para este evento' });
 });
+
+test('F05: check-ins simultâneos do mesmo código liberam só uma entrada', async () => {
+  const id = await createPublished(a);
+  const code = await buy(id, '4000000000000001');
+  const results = await Promise.all(Array.from({ length: 5 }, () => checkIn(id, code)));
+  assert.equal(results.filter((r) => r.result === 'ok').length, 1);
+  assert.equal(results.filter((r) => r.result === 'already_used').length, 4);
+});
+
+test('F05-T8/X06: B recebe 404 sem dados; participante recebe 403; nada é marcado', async () => {
+  const id = await createPublished(a, { name: 'Evento Secreto de A' });
+  const code = await buy(id, '4000000000000001');
+
+  const rb = await postCheckin(b, id, code);
+  assert.equal(rb.status, 404);
+  assert.match(rb.text, /Evento não encontrado/);
+  assert.doesNotMatch(rb.text, /Evento Secreto de A/);
+  assert.equal(resultOf(rb), null);
+
+  const rp = await postCheckin(p, id, code);
+  assert.equal(rp.status, 403);
+  assert.doesNotMatch(rp.text, /Evento Secreto de A/);
+
+  const rn = await postCheckin(a, 'evt_inexistente', code);
+  assert.equal(rn.status, 404);
+
+  assert.equal((await ticketBy(code)).checked_in, false);
+  assert.equal(await checkinMsg(a, id, code), 'Entrada liberada');
+});
+
+test('X07: ingresso comprado na vitrine e confirmado pelo gateway dá "Entrada liberada"', async () => {
+  const id = await createPublished(a, { name: 'Vitrine Check-in' });
+  const buyer = new Client(srv.base);
+  const s = await buyer.post('/signup', { form: { name: 'Comprador F05', email: 'comprador.f05@example.com', password: 'segredo1' } });
+  assert.equal(s.status, 302);
+  const r = await buyer.post(`/events/${id}/purchase`, { form: { cardNumber: '4000000000000001' } });
+  assert.equal(r.status, 302);
+  const { rows } = await query(`SELECT code FROM tickets WHERE event_id = $1 AND channel = 'web'`, [id]);
+  assert.equal(rows.length, 1);
+  const { code } = rows[0];
+  await waitFor(async () => (await statusOf(code)) === 'confirmed');
+  assert.match((await buyer.get('/my-tickets')).text, new RegExp(code));
+  assert.equal(await checkinMsg(a, id, code), 'Entrada liberada');
+});
