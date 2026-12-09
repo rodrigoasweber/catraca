@@ -1,0 +1,36 @@
+import express from 'express';
+import { loadUser, requireRole } from './features/accounts/middleware.js';
+import * as accounts from './features/accounts/routes.js';
+import { html, sendPage } from './lib/html.js';
+
+/** Monta o app. Cada feature exporta register(app). */
+export function createApp() {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(express.urlencoded({ extended: false }));
+  app.use(loadUser);
+
+  accounts.register(app);
+
+  // R13: toda a área de organizador exige papel organizer (visitante → login, participante → 403).
+  app.use('/organizer', requireRole('organizer'));
+  // "Meus ingressos" é do participante.
+  app.use('/my-tickets', requireRole('participant'));
+
+  // --- features (registro em ordem de wave) ---
+
+  app.get('/', (req, res) => {
+    sendPage(res, 200, { title: 'Vitrine', user: req.user, body: html`<h1>Vitrine</h1><p>Nenhum evento à venda.</p>` });
+  });
+
+  app.use((req, res) => {
+    sendPage(res, 404, { title: 'Não encontrado', user: req.user, body: html`<h1>Página não encontrada</h1>` });
+  });
+
+  // eslint-disable-next-line no-unused-vars
+  app.use((err, req, res, next) => {
+    console.error(err);
+    sendPage(res, 500, { title: 'Erro', user: req.user, body: html`<h1>Erro interno</h1>` });
+  });
+  return app;
+}

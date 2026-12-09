@@ -1,0 +1,30 @@
+# Projeto isolado para os gates: banco efêmero, derrubado ao final.
+name: catraca-gates
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  tests:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca_test
+      GATEWAY_MODE: simulated
+      # Atraso reduzido só nos testes (1% do real). O modo padrão usa 1.
+      GATEWAY_DELAY_SCALE: "0.01"
+      PARTNER_API_KEY: test-partner-key
+    command: ["npm", "test"]
