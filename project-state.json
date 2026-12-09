@@ -15,7 +15,7 @@
       "wave": "W2",
       "status": "done",
       "branch": "feature/F02-eventos",
-      "latestEvaluation": "docs/features/F02-eventos/evaluations/2026-12-08-01.md",
+      "latestEvaluation": "docs/features/F02-eventos/evaluations/2026-12-09-02.md",
       "pr": "https://github.com/rodrigoasweber/catraca/pull/1"
     },
     "F03": {
@@ -23,7 +23,7 @@
       "wave": "W3",
       "status": "done",
       "branch": "feature/F03-compra-gateway",
-      "latestEvaluation": "docs/features/F03-compra/evaluations/2026-12-08-01.md",
+      "latestEvaluation": "docs/features/F03-compra/evaluations/2026-12-09-02.md",
       "pr": "https://github.com/rodrigoasweber/catraca/pull/2"
     },
     "F04": {
