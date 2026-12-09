@@ -1,13 +1,14 @@
-/** Processos em segundo plano (ex.: worker do gateway). Cada feature acrescenta o seu. */
-const starters = [];
+/** Processos em segundo plano (ex.: worker do gateway). Cada feature registra o seu em register(app). */
+const starters = new Map();
 const stoppers = [];
 
-export function registerBackground(start) {
-  starters.push(start);
+export function registerBackground(id, start) {
+  starters.set(id, start);
 }
 
 export function startBackground() {
-  for (const start of starters) {
+  stopBackground();
+  for (const start of starters.values()) {
     const stop = start();
     if (typeof stop === 'function') stoppers.push(stop);
   }

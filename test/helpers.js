@@ -19,8 +19,9 @@ export async function startTestServer() {
   );
   if (rows.length) await query(`TRUNCATE ${rows.map((r) => `"${r.tablename}"`).join(', ')} CASCADE`);
   await seed();
+  const app = createApp();
   startBackground();
-  const server = createApp().listen(0);
+  const server = app.listen(0);
   await new Promise((r) => server.once('listening', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   return {
