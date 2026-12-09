@@ -1,7 +1,7 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-08",
-  "currentWave": "W4",
+  "updatedAt": "2026-12-09",
+  "currentWave": "W5",
   "features": {
     "F01": {
       "name": "Plataforma, contas e harness",
@@ -29,30 +29,46 @@
     "F04": {
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F04-api-parceiros",
-      "latestEvaluation": null
+      "latestEvaluation": "docs/features/F04-api-parceiros/evaluations/2026-12-09-01.md",
+      "pr": "https://github.com/rodrigoasweber/catraca/pull/5"
     },
     "F05": {
       "name": "Check-in",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F05-checkin",
-      "latestEvaluation": null
+      "latestEvaluation": "docs/features/F05-checkin/evaluations/2026-12-09-01.md",
+      "pr": "https://github.com/rodrigoasweber/catraca/pull/4"
     },
     "F06": {
       "name": "Cancelamento de evento",
       "wave": "W4",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F06-cancelamento",
-      "latestEvaluation": null
+      "latestEvaluation": "docs/features/F06-cancelamento/evaluations/2026-12-09-01.md",
+      "pr": "https://github.com/rodrigoasweber/catraca/pull/3"
     },
     "F07": {
       "name": "Painel do evento",
       "wave": "W5",
-      "status": "planned",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feature/F07-painel",
       "latestEvaluation": null
     }
+  },
+  "parallelWave": {
+    "wave": "W4",
+    "features": [
+      "F04",
+      "F05",
+      "F06"
+    ],
+    "prs": [
+      "https://github.com/rodrigoasweber/catraca/pull/5",
+      "https://github.com/rodrigoasweber/catraca/pull/4",
+      "https://github.com/rodrigoasweber/catraca/pull/3"
+    ]
   }
 }
