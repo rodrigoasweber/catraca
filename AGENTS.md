@@ -10,6 +10,7 @@ Catraca: MVP de venda de ingressos (brief em `proposal.txt`, regras R01–R13). 
 | Derrubar tudo | `npm run down` | Remove containers e rede; mantém o volume do banco. |
 | Gates (artefatos + testes) | `npm run gates` | Banco efêmero em projeto compose `catraca-gates` (mude com `GATES_PROJECT=nome` para rodar em várias worktrees ao mesmo tempo); não afeta o ambiente de pé. Tem que passar antes de qualquer commit na `main`. |
 | Fluxo do avaliador automatizado (entregue na F07) | `sh scripts/evaluator-flow.sh` | Com o ambiente de pé (`npm run up`); usa tempos reais do gateway (~3 min). |
+| Ambiente paralelo (ex.: vários avaliadores) | `COMPOSE_PROJECT_NAME=catraca-x APP_PORT=3101 npm run up` | Mesmas variáveis no `down`. Padrão: projeto `catraca`, porta 3000. |
 | Logs | `docker compose logs -f app` | |
 | SQL | `docker compose exec db psql -U catraca` | |
 
