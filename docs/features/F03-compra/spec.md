@@ -23,8 +23,8 @@ A contagem e o insert acontecem com a linha do evento travada (`FOR UPDATE`), em
 
 - Tabela da fundadora em `decide(cardNumber)` → `{ approved, minMs, maxMs }`:
   - `…0001` aprovado 2–5 s · `…0002` recusado 2–5 s · `…0003` aprovado 30–40 s · `…0004` recusado 30–40 s · outro recusado 2–5 s.
-- Atraso real = aleatório em `[minMs, maxMs] × GATEWAY_DELAY_SCALE` (padrão `1`; testes usam `0.01`).
-- **Assíncrono e durável**: o "gateway externo" mantém a fila `gateway_jobs(ticket_id, approved, due_at, processed_at)`. Um worker (`setInterval` 200 ms) pega os vencidos com `FOR UPDATE SKIP LOCKED` e entrega o resultado a `applyGatewayResult` — como um webhook. Restart do app não perde respostas.
+- Atraso real = aleatório em `[minMs, maxMs − 500 ms] × GATEWAY_DELAY_SCALE` (padrão `1`; testes usam `0.01`). A margem de 500 ms garante que a mudança de status *observada* (atraso + polling do worker de 100 ms + requisição) caia dentro da faixa da tabela — ex.: final 0001 sempre confirmado em menos de 5 s.
+- **Assíncrono e durável**: o "gateway externo" mantém a fila `gateway_jobs(ticket_id, approved, due_at, processed_at)`. Um worker (`setInterval` 100 ms) pega os vencidos com `FOR UPDATE SKIP LOCKED` e entrega o resultado a `applyGatewayResult` — como um webhook. Restart do app não perde respostas.
 - Só os 4 últimos dígitos do cartão são guardados.
 
 ## Resultado — `applyGatewayResult(ticketId, approved)` (P03.3)

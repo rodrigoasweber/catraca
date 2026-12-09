@@ -3,6 +3,9 @@ import { randomInt } from 'node:crypto';
 import { pool } from '../../db.js';
 
 const FAST = [2000, 5000];
+// Margem para que a resposta *percebida* (atraso + polling do worker + requisição) fique dentro
+// da faixa da tabela: o atraso é sorteado em [min, max - MARGIN_MS], ainda dentro de [min, max].
+const MARGIN_MS = 500;
 const SLOW = [30000, 40000];
 
 /** Tabela da fundadora: final do cartão → { approved, minMs, maxMs }. */
@@ -25,7 +28,7 @@ export function delayScale() {
 /** Envia a autorização ao gateway, dentro da transação da compra (a resposta vem depois). */
 export async function enqueue(client, ticketId, cardNumber) {
   const d = decide(cardNumber);
-  const delayMs = Math.round(randomInt(d.minMs, d.maxMs + 1) * delayScale());
+  const delayMs = Math.round(randomInt(d.minMs, d.maxMs - MARGIN_MS + 1) * delayScale());
   await client.query(
     `INSERT INTO gateway_jobs (ticket_id, approved, due_at)
      VALUES ($1, $2, now() + make_interval(secs => $3::double precision / 1000))`,
@@ -64,7 +67,7 @@ export async function deliverDue(onResult, limit = 50) {
 }
 
 /** Inicia o worker; retorna a função que o para. */
-export function startGatewayWorker(onResult, intervalMs = Number(process.env.GATEWAY_POLL_MS ?? 200)) {
+export function startGatewayWorker(onResult, intervalMs = Number(process.env.GATEWAY_POLL_MS ?? 100)) {
   let running = false;
   let current = Promise.resolve();
   const timer = setInterval(async () => {
