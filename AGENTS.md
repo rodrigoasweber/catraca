@@ -23,6 +23,7 @@ Seed (idempotente, roda em toda subida): `org.a@catraca.dev`, `org.b@catraca.dev
 | PRD (features, provê/consome, grafo, waves, critérios, fora de escopo) | `docs/PRD.md` |
 | Spec / plano / contrato por feature | `docs/features/FNN-nome/{spec,plan,contract}.md` |
 | Relatórios de avaliação | `docs/features/FNN-nome/evaluations/AAAA-MM-DD-NN.md` |
+| Protocolo do avaliador | `docs/evaluator-protocol.md` |
 | Estado do projeto (status + relatório mais recente por feature) | `project-state.json` |
 | Código | `src/` (`src/features/<feature>/`), migrações em `src/migrations/` |
 | Testes | `test/fNN-*.test.js` (`node:test`) |
