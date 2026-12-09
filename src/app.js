@@ -3,6 +3,8 @@ import { loadUser, requireRole } from './features/accounts/middleware.js';
 import * as accounts from './features/accounts/routes.js';
 import * as events from './features/events/routes.js';
 import * as purchases from './features/purchases/routes.js';
+import * as checkin from './features/checkin/routes.js';
+import * as partnerApi from './features/partner-api/routes.js';
 import * as cancellation from './features/cancellation/routes.js';
 import { html, sendPage } from './lib/html.js';
 
@@ -24,6 +26,8 @@ export function createApp() {
 
   events.register(app); // F02 — vitrine, área do organizador, página de gestão
   purchases.register(app); // F03 — compra na vitrine, gateway simulado, Meus ingressos
+  checkin.register(app); // F05 — check-in
+  partnerApi.register(app); // F04 — API de parceiros
   cancellation.register(app); // F06 — cancelamento
 
   app.use((req, res) => {
