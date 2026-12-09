@@ -6,6 +6,7 @@ import * as purchases from './features/purchases/routes.js';
 import * as checkin from './features/checkin/routes.js';
 import * as partnerApi from './features/partner-api/routes.js';
 import * as cancellation from './features/cancellation/routes.js';
+import * as dashboard from './features/dashboard/routes.js';
 import { html, sendPage } from './lib/html.js';
 
 /** Monta o app. Cada feature exporta register(app). */
@@ -29,6 +30,7 @@ export function createApp() {
   checkin.register(app); // F05 — check-in
   partnerApi.register(app); // F04 — API de parceiros
   cancellation.register(app); // F06 — cancelamento
+  dashboard.register(app); // F07 — painel do evento
 
   app.use((req, res) => {
     sendPage(res, 404, { title: 'Não encontrado', user: req.user, body: html`<h1>Página não encontrada</h1>` });
