@@ -26,5 +26,6 @@ services:
       GATEWAY_MODE: simulated
       # Atraso reduzido só nos testes (1% do real). O modo padrão usa 1.
       GATEWAY_DELAY_SCALE: "0.01"
+      GATEWAY_POLL_MS: "10"
       PARTNER_API_KEY: test-partner-key
     command: ["npm", "test"]
