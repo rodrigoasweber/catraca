@@ -66,9 +66,12 @@ export async function deliverDue(onResult, limit = 50) {
 /** Inicia o worker; retorna a função que o para. */
 export function startGatewayWorker(onResult, intervalMs = Number(process.env.GATEWAY_POLL_MS ?? 200)) {
   let running = false;
+  let current = Promise.resolve();
   const timer = setInterval(async () => {
     if (running) return;
     running = true;
+    let done;
+    current = new Promise((r) => { done = r; });
     try {
       // Uma resposta por transação: o worker nunca segura mais de um ingresso travado
       // (evita deadlock com o cancelamento, que trava vários ingressos do evento).
@@ -77,7 +80,9 @@ export function startGatewayWorker(onResult, intervalMs = Number(process.env.GAT
       console.error('gateway worker:', err.message);
     } finally {
       running = false;
+      done();
     }
   }, intervalMs);
-  return () => clearInterval(timer);
+  // Para o timer e devolve uma promise que resolve quando o ciclo em andamento termina.
+  return () => { clearInterval(timer); return current; };
 }
