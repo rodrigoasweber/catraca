@@ -14,6 +14,9 @@ export function startBackground() {
   }
 }
 
+/** Para tudo; a promise resolve quando os ciclos em andamento terminam. */
 export function stopBackground() {
-  while (stoppers.length) stoppers.pop()();
+  const pending = [];
+  while (stoppers.length) pending.push(stoppers.pop()());
+  return Promise.all(pending);
 }

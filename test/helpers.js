@@ -27,7 +27,7 @@ export async function startTestServer() {
   return {
     base,
     async close() {
-      stopBackground();
+      await stopBackground();
       await new Promise((r) => server.close(r));
     },
   };

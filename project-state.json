@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-09",
-  "currentWave": "W5",
+  "currentWave": "done",
   "features": {
     "F01": {
       "name": "Plataforma, contas e harness",
@@ -53,9 +53,10 @@
     "F07": {
       "name": "Painel do evento",
       "wave": "W5",
-      "status": "in_progress",
+      "status": "done",
       "branch": "feature/F07-painel",
-      "latestEvaluation": null
+      "latestEvaluation": "docs/features/F07-painel/evaluations/2026-12-09-01.md",
+      "pr": "https://github.com/rodrigoasweber/catraca/pull/6"
     }
   },
   "parallelWave": {
