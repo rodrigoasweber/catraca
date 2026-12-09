@@ -1,0 +1,14 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-08",
+  "currentWave": "W1",
+  "features": {
+    "F01": { "name": "Plataforma, contas e harness", "wave": "W1", "status": "in_progress", "branch": "main", "latestEvaluation": null },
+    "F02": { "name": "Eventos e vagas", "wave": "W2", "status": "planned", "branch": null, "latestEvaluation": null },
+    "F03": { "name": "Compra, gateway e Meus ingressos", "wave": "W3", "status": "planned", "branch": null, "latestEvaluation": null },
+    "F04": { "name": "API de parceiros", "wave": "W4", "status": "planned", "branch": null, "latestEvaluation": null },
+    "F05": { "name": "Check-in", "wave": "W4", "status": "planned", "branch": null, "latestEvaluation": null },
+    "F06": { "name": "Cancelamento de evento", "wave": "W4", "status": "planned", "branch": null, "latestEvaluation": null },
+    "F07": { "name": "Painel do evento", "wave": "W5", "status": "planned", "branch": null, "latestEvaluation": null }
+  }
+}
