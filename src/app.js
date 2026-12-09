@@ -3,6 +3,7 @@ import { loadUser, requireRole } from './features/accounts/middleware.js';
 import * as accounts from './features/accounts/routes.js';
 import * as events from './features/events/routes.js';
 import * as purchases from './features/purchases/routes.js';
+import * as partnerApi from './features/partner-api/routes.js';
 import { html, sendPage } from './lib/html.js';
 
 /** Monta o app. Cada feature exporta register(app). */
@@ -23,6 +24,7 @@ export function createApp() {
 
   events.register(app); // F02 — vitrine, área do organizador, página de gestão
   purchases.register(app); // F03 — compra na vitrine, gateway simulado, Meus ingressos
+  partnerApi.register(app); // F04 — API de parceiros
 
   app.use((req, res) => {
     sendPage(res, 404, { title: 'Não encontrado', user: req.user, body: html`<h1>Página não encontrada</h1>` });
