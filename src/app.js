@@ -1,6 +1,7 @@
 import express from 'express';
 import { loadUser, requireRole } from './features/accounts/middleware.js';
 import * as accounts from './features/accounts/routes.js';
+import * as events from './features/events/routes.js';
 import { html, sendPage } from './lib/html.js';
 
 /** Monta o app. Cada feature exporta register(app). */
@@ -19,9 +20,7 @@ export function createApp() {
 
   // --- features (registro em ordem de wave) ---
 
-  app.get('/', (req, res) => {
-    sendPage(res, 200, { title: 'Vitrine', user: req.user, body: html`<h1>Vitrine</h1><p>Nenhum evento à venda.</p>` });
-  });
+  events.register(app); // F02 — vitrine, área do organizador, página de gestão
 
   app.use((req, res) => {
     sendPage(res, 404, { title: 'Não encontrado', user: req.user, body: html`<h1>Página não encontrada</h1>` });

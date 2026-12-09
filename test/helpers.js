@@ -92,3 +92,33 @@ export async function waitFor(fn, { timeout = 3000, interval = 25 } = {}) {
     await sleep(interval);
   }
 }
+
+/** "AAAA-MM-DDTHH:MM" em horário de Brasília, deslocado em dias a partir de agora. */
+export function localDate(daysFromNow) {
+  const d = new Date(Date.now() + daysFromNow * 86400000 - 3 * 3600000);
+  return d.toISOString().slice(0, 16);
+}
+
+/** Cria evento pela UI do organizador; retorna o id. */
+export async function createEvent(client, fields = {}) {
+  const form = { name: 'Evento Teste', startsAt: localDate(30), venue: 'Bar do Zé', capacity: '5', price: '100,00', ...fields };
+  const r = await client.post('/organizer/events', { form });
+  if (r.status !== 302) throw new Error(`createEvent falhou: ${r.status} ${r.text.match(/class="error">([^<]*)/)?.[1]}`);
+  return r.location.match(/\/organizer\/events\/([^?]+)/)[1];
+}
+
+export async function publish(client, id) {
+  const r = await client.post(`/organizer/events/${id}/publish`);
+  if (r.status !== 302) throw new Error(`publish falhou: ${r.status}`);
+}
+
+export async function createPublished(client, fields) {
+  const id = await createEvent(client, fields);
+  await publish(client, id);
+  return id;
+}
+
+/** Valores do formulário de edição a partir dos campos desejados. */
+export function editForm(fields = {}) {
+  return { name: 'Evento Teste', startsAt: localDate(30), venue: 'Bar do Zé', capacity: '5', price: '100,00', ...fields };
+}
