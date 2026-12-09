@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-08",
-  "currentWave": "W2",
+  "currentWave": "W3",
   "features": {
     "F01": {
       "name": "Plataforma, contas e harness",
@@ -13,16 +13,16 @@
     "F02": {
       "name": "Eventos e vagas",
       "wave": "W2",
-      "status": "in_review",
+      "status": "done",
       "branch": "feature/F02-eventos",
-      "latestEvaluation": null,
+      "latestEvaluation": "docs/features/F02-eventos/evaluations/2026-12-08-01.md",
       "pr": "https://github.com/rodrigoasweber/catraca/pull/1"
     },
     "F03": {
       "name": "Compra, gateway e Meus ingressos",
       "wave": "W3",
-      "status": "planned",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feature/F03-compra",
       "latestEvaluation": null
     },
     "F04": {
