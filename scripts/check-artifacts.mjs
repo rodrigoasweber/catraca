@@ -39,11 +39,11 @@ for (const id of featureIds) {
   contracts[id] = contract;
   const mapping = contract.slice(contract.indexOf('## Mapeamento'));
   for (const c of criteria.filter((c) => c.startsWith(id + '-'))) {
-    if (!new RegExp(`^\| ${c} \|.*T\d+`, 'm').test(mapping)) fail(`${id}: critério ${c} sem item no mapeamento do contrato`);
+    if (!new RegExp(String.raw`^\| ${c} \|.*T\d+`, 'm').test(mapping)) fail(`${id}: critério ${c} sem item no mapeamento do contrato`);
   }
 }
 for (const x of crossIds) {
-  const found = Object.values(contracts).some((c) => new RegExp(`^\| ${x}\b.*\|.*T\d+`, 'm').test(c.slice(c.indexOf('## Mapeamento'))));
+  const found = Object.values(contracts).some((c) => new RegExp(String.raw`^\| ${x}\b.*\|.*T\d+`, 'm').test(c.slice(c.indexOf('## Mapeamento'))));
   if (!found) fail(`critério cross-feature ${x} não aparece no mapeamento de nenhum contrato`);
 }
 

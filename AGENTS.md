@@ -9,7 +9,7 @@ Catraca: MVP de venda de ingressos (brief em `proposal.txt`, regras R01–R13). 
 | Subir tudo (Postgres + app + migrações + seed) | `npm run up` | Só precisa de Docker. App em http://localhost:3000. |
 | Derrubar tudo | `npm run down` | Remove containers e rede; mantém o volume do banco. |
 | Gates (artefatos + testes) | `npm run gates` | Banco efêmero em projeto compose `catraca-gates`; não afeta o ambiente de pé. Tem que passar antes de qualquer commit na `main`. |
-| Fluxo do avaliador automatizado | `sh scripts/evaluator-flow.sh` | Com o ambiente de pé (`npm run up`); usa tempos reais do gateway (~3 min). |
+| Fluxo do avaliador automatizado (entregue na F07) | `sh scripts/evaluator-flow.sh` | Com o ambiente de pé (`npm run up`); usa tempos reais do gateway (~3 min). |
 | Logs | `docker compose logs -f app` | |
 | SQL | `docker compose exec db psql -U catraca` | |
 
