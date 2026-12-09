@@ -40,7 +40,10 @@ test('F02-C1: validação de lotação, preço e nome', async () => {
     [{ capacity: '0' }, /lotação deve ser um número inteiro/],
     [{ capacity: '1.5' }, /lotação deve ser um número inteiro/],
     [{ price: '0' }, /preço deve ser maior que zero/],
-    [{ price: 'abc' }, /preço deve ser maior que zero/],
+    [{ price: 'abc' }, /Preço inválido/],
+    [{ price: '99999999,99' }, /preço máximo/],
+    [{ startsAt: '2027-02-30T21:00' }, /Informe a data e hora/],
+    [{ startsAt: '2027-03-01T25:00' }, /Informe a data e hora/],
     [{ name: '' }, /Informe o nome/],
   ];
   const before = (await query('SELECT count(*) AS n FROM events')).rows[0].n;

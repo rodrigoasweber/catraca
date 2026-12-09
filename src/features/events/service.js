@@ -11,10 +11,14 @@ export class EventError extends Error {
   }
 }
 
+const MAX_PRICE_CENTS = 100_000_000; // cabe em integer do Postgres com folga
+
 export const MSG = {
   pastDate: 'A data de início precisa estar no futuro',
   capacity: 'A lotação deve ser um número inteiro maior ou igual a 1',
   price: 'O preço deve ser maior que zero',
+  priceFormat: 'Preço inválido: use reais, ex.: 100,00',
+  priceMax: 'O preço máximo é R$ 1.000.000,00',
   cancelledEdit: 'Evento cancelado não pode ser editado',
   notDraft: 'Só é possível publicar um evento em rascunho',
 };
@@ -31,7 +35,9 @@ export function validateEventInput(input) {
   const capStr = String(input.capacity ?? '').trim();
   if (!/^\d+$/.test(capStr) || Number(capStr) < 1 || Number(capStr) > 1_000_000) throw new EventError(MSG.capacity);
   const priceCents = parseReais(input.price);
-  if (priceCents === null || priceCents <= 0) throw new EventError(MSG.price);
+  if (priceCents === null) throw new EventError(MSG.priceFormat);
+  if (priceCents <= 0) throw new EventError(MSG.price);
+  if (priceCents > MAX_PRICE_CENTS) throw new EventError(MSG.priceMax);
   return { name, venue, startsAt, capacity: Number(capStr), priceCents };
 }
 

@@ -10,7 +10,14 @@ export function parseLocalDateTime(input) {
   if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(s)) iso = s + OFFSET;
   else if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(s)) return null;
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? null : d;
+  if (Number.isNaN(d.getTime())) return null;
+  // Rejeita datas inexistentes (ex.: 30/02) que o Date "rolaria" para o mês seguinte.
+  const [y, m, day] = s.slice(0, 10).split('-').map(Number);
+  const check = new Date(Date.UTC(y, m - 1, day));
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== day) return null;
+  const [hh, mm] = s.slice(11, 16).split(':').map(Number);
+  if (hh > 23 || mm > 59) return null;
+  return d;
 }
 
 function shifted(date) {

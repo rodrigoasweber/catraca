@@ -40,9 +40,9 @@ index tickets(event_id, status)
 | Campo | Regra | Mensagem |
 |---|---|---|
 | name, venue | não vazio | "Informe o nome" / "Informe o local" |
-| startsAt | `datetime-local` (horário de Brasília) ou ISO com offset; > agora | "A data de início precisa estar no futuro" |
+| startsAt | `datetime-local` (horário de Brasília) ou ISO com offset; data de calendário válida; > agora | "Informe a data e hora de início" / "A data de início precisa estar no futuro" |
 | capacity | inteiro ≥ 1 | "A lotação deve ser um número inteiro maior ou igual a 1" |
-| price | reais (`100`, `100,00`, `150.50`) > 0 | "O preço deve ser maior que zero" |
+| price | reais (`100`, `100,00`, `150.50`) > 0 e ≤ R$ 1.000.000,00 | "Preço inválido: use reais, ex.: 100,00" / "O preço deve ser maior que zero" / "O preço máximo é R$ 1.000.000,00" |
 | capacity (edição) | ≥ vagas ocupadas | "A lotação não pode ser menor que as vagas ocupadas (N)" |
 
 ## Rotas (todas sob `/organizer`, protegidas por F01)
