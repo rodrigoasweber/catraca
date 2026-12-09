@@ -38,3 +38,8 @@ A ordem 422 → 404 → 409 é garantida porque o corpo é validado antes de `pu
 ## Chave
 
 Documentada no README: `catraca-parceiro-2026` (definida em `docker-compose.yml`).
+
+## Notas de implementação
+
+- Registro em `src/app.js` logo após `purchases.register(app)` (antes do 404 HTML). O `express.urlencoded` global continua antes, mas só age em `application/x-www-form-urlencoded`; corpo JSON só é lido pelo parser do router, depois de `requireApiKey`.
+- Erros do parser de corpo (`err.type` `entity.*`/`charset.unsupported`) → 422 `invalid_request`; demais erros dentro de `/api/partner` → `500 {"error":"internal_error"}` em JSON (não a página HTML).
