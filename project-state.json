@@ -1,7 +1,7 @@
 {
   "project": "catraca",
   "updatedAt": "2026-12-08",
-  "currentWave": "W3",
+  "currentWave": "W4",
   "features": {
     "F01": {
       "name": "Plataforma, contas e harness",
@@ -21,29 +21,30 @@
     "F03": {
       "name": "Compra, gateway e Meus ingressos",
       "wave": "W3",
-      "status": "in_progress",
-      "branch": "feature/F03-compra",
-      "latestEvaluation": null
+      "status": "done",
+      "branch": "feature/F03-compra-gateway",
+      "latestEvaluation": "docs/features/F03-compra/evaluations/2026-12-08-01.md",
+      "pr": "https://github.com/rodrigoasweber/catraca/pull/2"
     },
     "F04": {
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "planned",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feature/F04-api-parceiros",
       "latestEvaluation": null
     },
     "F05": {
       "name": "Check-in",
       "wave": "W4",
-      "status": "planned",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feature/F05-checkin",
       "latestEvaluation": null
     },
     "F06": {
       "name": "Cancelamento de evento",
       "wave": "W4",
-      "status": "planned",
-      "branch": null,
+      "status": "in_progress",
+      "branch": "feature/F06-cancelamento",
       "latestEvaluation": null
     },
     "F07": {
